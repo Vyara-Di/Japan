@@ -3,7 +3,6 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  // Safe localStorage helpers
   const loadJSON = (k, fallback) => {
     try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fallback; } catch { return fallback; }
   };
@@ -50,8 +49,8 @@
 
     if (!reduced && heroImg && window.scrollY < window.innerHeight * 1.1) {
       const y = window.scrollY;
-      heroImg.style.transform = `translate3d(0, ${y * 0.14}px, 0) scale(${1 + y * 0.00018})`;
-      if (seal) seal.style.transform = `translate3d(0, ${y * -0.08}px, 0) rotate(${Math.min(4, y * 0.008)}deg)`;
+      heroImg.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(${1 + y * 0.00015})`;
+      if (seal) seal.style.transform = `translate3d(0, ${y * -0.07}px, 0) rotate(${Math.min(4, y * 0.008)}deg)`;
     }
   };
   window.addEventListener('scroll', () => {
@@ -59,21 +58,22 @@
   }, { passive: true });
   updateScroll();
 
-  // --- 2. One-shot card reveal ---
+  // --- 2. Safe one-shot card reveal (observe sections so horizontal cards never stick invisible) ---
   const cards = $$('article');
   if (!reduced && 'IntersectionObserver' in window) {
-    const revealIO = new IntersectionObserver((entries, io) => {
+    document.body.classList.add('reveal-ready');
+    const secIO = new IntersectionObserver((entries, io) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add('is-in');
+        $$('article', e.target).forEach((c, i) => {
+          c.style.setProperty('--d', `${(i % 3) * 40}ms`);
+          c.classList.add('is-in');
+        });
         io.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    }, { rootMargin: '0px 0px 80px 0px', threshold: 0.01 });
 
-    cards.forEach((c, i) => {
-      c.style.setProperty('--d', `${(i % 3) * 45}ms`);
-      revealIO.observe(c);
-    });
+    $$('main > section').forEach((s) => secIO.observe(s));
   } else {
     cards.forEach((c) => c.classList.add('is-in'));
   }
@@ -82,6 +82,7 @@
   const navLinks = $$('nav a[href^="#"]');
   const sections = navLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
 
+  const nav = $('nav');
   if ('IntersectionObserver' in window) {
     const navIO = new IntersectionObserver((entries) => {
       const vis = entries.find((e) => e.isIntersecting);
@@ -89,17 +90,26 @@
       navLinks.forEach((a) => {
         const active = a.getAttribute('href') === `#${vis.target.id}`;
         a.classList.toggle('active', active);
-        if (active) a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        if (active && nav) {
+          const left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+          nav.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' });
+        }
       });
     }, { rootMargin: '-25% 0px -60% 0px' });
     sections.forEach((s) => navIO.observe(s));
   }
 
+  const jumpLinks = $$('.jump a');
   const jumpToDay = (id) => {
     const target = document.getElementById(id);
     if (!target) return;
     target.classList.remove('is-hidden', 'dim');
-    target.closest('section')?.classList.remove('is-hidden');
+    target.classList.add('is-in');
+    const sec = target.closest('section');
+    if (sec) {
+      sec.classList.remove('is-hidden');
+      $$('article', sec).forEach((c) => c.classList.add('is-in'));
+    }
     jumpLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start', inline: 'center' });
     history.replaceState(null, '', `#${id}`);
@@ -108,7 +118,6 @@
     target.classList.add('pulse');
   };
 
-  const jumpLinks = $$('.jump a');
   jumpLinks.forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
@@ -139,7 +148,7 @@
   updateClocks();
   setInterval(updateClocks, 15000);
 
-  // --- 6. "Today" button & countdown (using Japan date) ---
+  // --- 6. "Today" button & countdown (Japan date) ---
   const todayBtn = $('#today-btn');
   const getJapanDateStr = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const TRIP_START = new Date('2026-12-25T00:00:00Z');
@@ -150,7 +159,7 @@
     const diffDays = Math.round((todayUtc - TRIP_START) / 86400000);
     if (todayUtc < TRIP_START) {
       const left = Math.abs(diffDays);
-      todayBtn.textContent = `${left} day${left === 1 ? '' : 's'} to go`;
+      todayBtn.textContent = `${left} day${left === 1 ? '' : 's'} left`;
       todayBtn.onclick = () => jumpToDay('d1');
     } else if (todayUtc <= TRIP_END) {
       const dayNum = diffDays + 1;
@@ -160,7 +169,7 @@
       if (jLink) jLink.classList.add('today');
       todayBtn.onclick = () => jumpToDay(`d${dayNum}`);
     } else {
-      todayBtn.textContent = 'Trip complete';
+      todayBtn.textContent = 'Trip done';
       todayBtn.onclick = () => jumpToDay('d1');
     }
   };
@@ -172,20 +181,8 @@
   if (!Number.isFinite(currentRate) || currentRate <= 0) currentRate = 163;
 
   const converters = [
-    {
-      eur: $('#conv-eur'),
-      jpy: $('#conv-jpy'),
-      rate: $('#conv-rate'),
-      swap: $('#conv-swap'),
-      chips: $$('[data-jpy]')
-    },
-    {
-      eur: $('#modal-eur'),
-      jpy: $('#modal-jpy'),
-      rate: $('#modal-rate'),
-      swap: $('#modal-swap'),
-      chips: $$('[data-modal-jpy]')
-    }
+    { eur: $('#conv-eur'), jpy: $('#conv-jpy'), rate: $('#conv-rate'), swap: $('#conv-swap'), chips: $$('[data-jpy]') },
+    { eur: $('#modal-eur'), jpy: $('#modal-jpy'), rate: $('#modal-rate'), swap: $('#modal-swap'), chips: $$('[data-modal-jpy]') }
   ].filter((c) => c.eur && c.jpy && c.rate);
 
   const syncAll = (source, mode) => {
@@ -211,14 +208,8 @@
   let lastEdited = { conv: converters[0], mode: 'eur' };
   converters.forEach((c) => {
     c.rate.value = currentRate;
-    c.eur.addEventListener('input', () => {
-      lastEdited = { conv: c, mode: 'eur' };
-      syncAll(c, 'eur');
-    });
-    c.jpy.addEventListener('input', () => {
-      lastEdited = { conv: c, mode: 'jpy' };
-      syncAll(c, 'jpy');
-    });
+    c.eur.addEventListener('input', () => { lastEdited = { conv: c, mode: 'eur' }; syncAll(c, 'eur'); });
+    c.jpy.addEventListener('input', () => { lastEdited = { conv: c, mode: 'jpy' }; syncAll(c, 'jpy'); });
     c.rate.addEventListener('input', () => {
       const r = parseFloat(c.rate.value);
       if (!Number.isFinite(r) || r <= 0) return;
@@ -272,25 +263,40 @@
 
   currFab?.addEventListener('click', openConverter);
   currClose?.addEventListener('click', closeConverter);
-  currOverlay?.addEventListener('click', (e) => {
-    if (e.target === currOverlay) closeConverter();
-  });
+  currOverlay?.addEventListener('click', (e) => { if (e.target === currOverlay) closeConverter(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && currOverlay?.classList.contains('open')) closeConverter();
   });
 
-  // --- 8. Checklists (Day cards + To book + Shopping) & Per-day progress badges ---
+  // --- 8. Group bag + progress badge cleanly in .top-meta ---
+  const ensureTopMeta = (card) => {
+    const top = $('.top', card);
+    if (!top) return null;
+    let meta = $('.top-meta', top);
+    if (!meta) {
+      meta = document.createElement('div');
+      meta.className = 'top-meta';
+      const bag = $('.bag', top);
+      if (bag) meta.appendChild(bag);
+      top.appendChild(meta);
+    }
+    return meta;
+  };
+
+  // --- 9. Checklists & Per-day progress badges ---
   const DONE_KEY = 'jp26_done_v1';
   let done = loadJSON(DONE_KEY, {});
   const updateCardProgress = (card) => {
     const items = $$('ul li[data-check]', card);
     if (!items.length) return;
     const checked = items.filter((li) => li.classList.contains('done')).length;
-    let badge = $('.prog', card);
+    const meta = ensureTopMeta(card);
+    if (!meta) return;
+    let badge = $('.prog', meta);
     if (!badge) {
       badge = document.createElement('span');
       badge.className = 'prog';
-      $('.top', card)?.appendChild(badge);
+      meta.appendChild(badge);
     }
     badge.textContent = `${checked}/${items.length}`;
     badge.classList.toggle('all-done', checked === items.length);
@@ -337,7 +343,7 @@
     });
   }
 
-  // --- 9. Private scratchpad notes per day (localStorage) ---
+  // --- 10. Private scratchpad notes per day ---
   const NOTES_KEY = 'jp26_notes_v1';
   const notesData = loadJSON(NOTES_KEY, {});
   cards.forEach((card) => {
@@ -366,7 +372,7 @@
     else card.appendChild(details);
   });
 
-  // --- 10. One-tap Copy buttons on Hotels ---
+  // --- 11. One-tap Copy buttons on Hotels ---
   const copyText = async (text, btn) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -400,7 +406,7 @@
     row.appendChild(btn);
   });
 
-  // --- 11. Filters: Luggage, Alerts & Instant Search ---
+  // --- 12. Filters: Luggage, Alerts & Instant Search ---
   const pills = $$('.luggage-key span');
   const searchIn = $('#search-input');
   const searchClear = $('#search-clear');
@@ -432,7 +438,10 @@
       const textOk = !q || card.textContent.toLowerCase().includes(q);
       const show = textOk && alertOk && bagOk;
       card.classList.toggle('is-hidden', !show);
-      if (show) visibleCount++;
+      if (show) {
+        card.classList.add('is-in');
+        visibleCount++;
+      }
     });
 
     citySections.forEach((sec) => {
@@ -476,7 +485,7 @@
     }
   }
 
-  // --- 12. Ultra-light winter snow canvas (pauses when tab hidden) ---
+  // --- 13. Ultra-light winter snow canvas (pauses when tab hidden) ---
   if (!reduced) {
     const canvas = document.createElement('canvas');
     canvas.className = 'snow';
@@ -484,7 +493,7 @@
     document.body.prepend(canvas);
 
     const ctx = canvas.getContext('2d', { alpha: true });
-    const count = window.innerWidth < 700 ? 20 : 34;
+    const count = window.innerWidth < 700 ? 18 : 32;
     let w = 0, h = 0, raf = 0;
 
     const resize = () => {
@@ -501,10 +510,10 @@
     const flakes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.2 + Math.random() * 2.4,
-      vy: 0.25 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.3,
-      a: 0.2 + Math.random() * 0.35
+      r: 1.2 + Math.random() * 2.2,
+      vy: 0.25 + Math.random() * 0.5,
+      vx: (Math.random() - 0.5) * 0.25,
+      a: 0.2 + Math.random() * 0.3
     }));
 
     const tick = () => {
@@ -512,7 +521,7 @@
       ctx.fillStyle = '#fff';
       for (const f of flakes) {
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.01) * 0.15;
+        f.x += f.vx + Math.sin(f.y * 0.01) * 0.14;
         if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
         if (f.x > w + 6) f.x = -6;
         if (f.x < -6) f.x = w + 6;
@@ -532,7 +541,7 @@
     raf = requestAnimationFrame(tick);
   }
 
-  // --- 13. Register Offline Service Worker ---
+  // --- 14. Register Offline Service Worker ---
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').then(() => {
       const el = $('#offline-status');

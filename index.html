@@ -1,64 +1,259 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Japan winter holiday</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"><link rel="stylesheet" href="style.css"></head><body>
-<header><span class="seal" lang="ja" aria-hidden="true">冬旅</span><img src="img/hero.jpg" width="848" height="1024" alt="Watercolour of travellers on a snowy Japanese street"><h1>Japan winter holiday</h1><p>25 December 2026 to 16 January 2027. Kansai culture, a snowy mountain route, then a long stay in Tokyo.</p></header>
-<nav><a href="#days">Days</a><a href="#osaka">Osaka</a><a href="#kyoto">Kyoto</a><a href="#kanazawa">Kanazawa</a><a href="#takayama">Takayama</a><a href="#kawaguchiko">Kawaguchiko</a><a href="#hakone">Hakone</a><a href="#tokyo">Tokyo</a><a href="#hotels">Hotels</a><a href="#transport">Transport</a><a href="#toolkit">Toolkit</a><a href="#lists">Lists</a></nav><main>
-<h2 id="days">Day by day</h2>
-<div class="luggage-key"><span>🧳 Days 2–8 &amp; 17–23: Suitcase</span><span>🎒 Days 9–16: Backpack only</span></div>
-<div class="jump"><a href="#d1" aria-label="Day 1">1</a><a href="#d2" aria-label="Day 2">2</a><a href="#d3" aria-label="Day 3">3</a><a href="#d4" aria-label="Day 4">4</a><a href="#d5" aria-label="Day 5">5</a><a href="#d6" aria-label="Day 6">6</a><a href="#d7" aria-label="Day 7">7</a><a href="#d8" aria-label="Day 8">8</a><a href="#d9" aria-label="Day 9">9</a><a href="#d10" aria-label="Day 10">10</a><a href="#d11" aria-label="Day 11">11</a><a href="#d12" aria-label="Day 12">12</a><a href="#d13" aria-label="Day 13">13</a><a href="#d14" aria-label="Day 14">14</a><a href="#d15" aria-label="Day 15">15</a><a href="#d16" aria-label="Day 16">16</a><a href="#d17" aria-label="Day 17">17</a><a href="#d18" aria-label="Day 18">18</a><a href="#d19" aria-label="Day 19">19</a><a href="#d20" aria-label="Day 20">20</a><a href="#d21" aria-label="Day 21">21</a><a href="#d22" aria-label="Day 22">22</a><a href="#d23" aria-label="Day 23">23</a></div>
-<p>Swipe sideways through each city.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5eedf">
+  <title>Japan winter holiday</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Titan+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="seal" lang="ja" aria-hidden="true">冬旅</span>
+  <img src="img/hero.jpg" width="848" height="1024" alt="Watercolour of travellers on a snowy Japanese street">
+  <div class="meta-bar">
+    <div class="clocks" aria-label="Local times">
+      <span><b id="clk-tyo">--:--</b> <small>TYO</small></span>
+      <span><b id="clk-fra">--:--</b> <small>FRA</small></span>
+    </div>
+    <div class="meta-actions">
+      <button type="button" id="today-btn" class="pill-btn">…</button>
+      <a href="#converter" class="pill-btn" aria-label="EUR to JPY converter">€ ⇄ ¥</a>
+    </div>
+  </div>
+  <h1>Japan winter holiday</h1>
+  <p class="lead">25 December 2026 to 16 January 2027. Kansai culture, a snowy mountain route, then a long stay in Tokyo.</p>
+</header>
 
-<section id="flight"><h3 class="city">Flight <span lang="ja">空</span></h3><div class="deck">
-<article id="d1"><div class="top"><b>1</b><p><small>Fri 25 Dec</small>Frankfurt to Tokyo</p></div><ul><li>✈️ Depart Frankfurt (FRA) 11:35</li><li>✈️ Arrive Tokyo Haneda 26 Dec 08:45</li></ul></article>
-</div></section>
+<nav aria-label="Sections">
+  <a href="#days">Days</a>
+  <a href="#converter">Currency</a>
+  <a href="#osaka">Osaka</a>
+  <a href="#kyoto">Kyoto</a>
+  <a href="#kanazawa">Kanazawa</a>
+  <a href="#takayama">Takayama</a>
+  <a href="#kawaguchiko">Kawaguchiko</a>
+  <a href="#hakone">Hakone</a>
+  <a href="#tokyo">Tokyo</a>
+  <a href="#hotels">Hotels</a>
+  <a href="#transport">Transport</a>
+  <a href="#toolkit">Toolkit</a>
+  <a href="#lists">Lists</a>
+</nav>
 
-<section id="osaka"><h3 class="city">Osaka <span lang="ja">大阪</span></h3><div class="deck">
-<article id="d2"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaG9_2z7DlRDIGXi33v25Aiq4QXkkLtpeabRhwuFcrzrcJxgw4KiWtHKEh&amp;s=10" alt="Osaka" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>2</b><p><small>Sat 26 Dec</small>Arrive in Osaka</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>✈️ Fly Haneda 11:00 to Itami 12:10</li><li>🚌 Limousine bus to Fukushima station, then 🦶 walk</li><li>🏨 Check-in 16:00</li><li>🔭 Umeda Sky Building 📒</li><li>🏙️ Dotonbori</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/curasion-oyodonaka.en-gb.html">🏨 Stay: Curasion Oyodonaka</a></article>
-<article id="d3"><div class="top"><b>3</b><p><small>Sun 27 Dec</small>Explore Osaka</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🏯 Osaka Castle</li><li>⛩️ Namba Yasaka Shrine</li><li>🍵 Bear Paw Cafe and Rikuro’s cheesecake</li><li>⛺ Kuromon Ichiba Market</li><li>⛩️ Shitennoji</li><li>🔭 Tsutenkaku Tower</li><li>🏙️ Shinsekai</li><li>🍱 <a href="https://maps.app.goo.gl/jtv79MUR2gP6yRsZ6">Takoyaki Wanaka</a></li><li>🍱 <a href="https://maps.app.goo.gl/bj2teMSL3uRFumL87">Kushikatsu Daruma</a> for dinner</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/curasion-oyodonaka.en-gb.html">🏨 Stay: Curasion Oyodonaka</a></article>
-</div></section>
+<main>
+  <h2 id="days">Day by day</h2>
 
-<section id="kyoto"><h3 class="city">Kyoto <span lang="ja">京都</span></h3><div class="deck">
-<article id="d4"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCKCrUUW-J9h6ysyvLJjoTmz3agzJbeXPq2CU08myYYbwPwzWjMdGOqwDl&amp;s=10" alt="Kyoto" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>4</b><p><small>Mon 28 Dec</small>Nara, then Kyoto</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="note">Early check-out in Osaka, 10:00</li><li>🚌 Train to Nara, 30–40 min</li><li>⛩️ Kofuku-ji Temple</li><li>⛺ <a href="https://maps.app.goo.gl/yhe6uKZZpN75otpi6">Nakatanidou</a> 🍡 yomogi mochi</li><li>🦌🌳 Nara Park</li><li>⛩️ Nandaimon</li><li>⛩️ Todai-ji Great Buddha Hall</li><li>⛩️ Nigatsu-do and ⛩️ Sangatsu-do</li><li>⛩️ Kasuga Taisha</li><li><a href="https://maps.app.goo.gl/tiWm9Q4Quu3bGBS98">Nara walking route</a></li><li>🎧 <a href="https://izi.travel/en/3985-visit-must-see-places-city-nara/en">Nara audio tour</a></li><li>🚃 <a href="https://ars-kintetsutk.triplabo.com/activity/en/LINKTIVITY-7YN1Z">Kintetsu train</a></li><li>🚌 Travel to Kyoto, about 30 min. Check-in 15:00</li><li>🧳 Luggage: send and receive Osaka to Kyoto</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
-<article id="d5"><div class="top"><b>5</b><p><small>Tue 29 Dec</small>Arashiyama</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⛩️ Tenryu-ji Temple</li><li>🌳 Bamboo Grove</li><li>🏘️ Saga-Toriimoto preserved street</li><li>⛩️ Adashino Nenbutsuji</li><li>🌳 Taxi to Togetsukyo Bridge and riverside</li><li>🐒 Arashiyama Monkey Park</li><li class="note">Book Chopsticks Studio Kyoto, allow 1 hour</li><li>🍜 Rennosuke, Michelin ramen</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
-<article id="d6"><div class="top"><b>6</b><p><small>Wed 30 Dec</small>Fushimi Inari and markets</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="sub">Morning, 07:30–10:00</li><li>⛩️ Fushimi Inari Taisha (part way up is enough)</li><li class="sub">Afternoon</li><li>🚃 Train to central Kyoto (over 5 km, don’t walk)</li><li>⛺ Nishiki Market (holiday hours may apply)</li><li>🏘️ Teramachi and Shinkyogoku streets</li><li>🍜 Chao Chao Gyoza</li><li class="sub">Evening</li><li>🍱 Dinner and stroll in Pontocho</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
-<article id="d7"><div class="top"><b>7</b><p><small>Thu 31 Dec</small>New Year’s Eve</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⛩️ Hokanji Pagoda</li><li>⛩️ Ninenzaka and ⛩️ Sannenzaka</li><li>⛩️ Kiyomizu-dera</li><li>⛩️ Yasaka Shrine</li><li><a href="https://maps.app.goo.gl/r4vHe9EafZri1yEf7">Route map</a></li><li><a href="https://www.locationscout.net/japan/45221-hokanji-temple-kyoto/109574">Pagoda photo spot</a></li><li class="note">📒 🍱 Soba Teuchi Takahashi, 20:00 (booked)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
-<article id="d8"><div class="top"><b>8</b><p><small>Fri 1 Jan</small>New Year’s Day</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="sub">Morning</li><li>🏯 <a href="http://nijo-jocastle.city.kyoto.lg.jp">Nijo Castle</a> grounds and gardens</li><li class="note">Ninomaru and Honmaru palaces closed 1–3 Jan</li><li class="sub">Afternoon</li><li>⛩️ Shimogamo Shrine, expect queues</li><li>Taxi or transit between the two</li><li><a href="https://maps.app.goo.gl/dxjJYuUD5tDo85g89">Route map</a></li><li class="sub">Only if time allows</li><li>⛩️ Nanzen-ji, Kennin-ji, Ginkaku-ji</li><li>⛩️ Kinkaku-ji (far north)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
-</div></section>
+  <div class="tools-row">
+    <div class="luggage-key">
+      <span data-filter="suitcase">🧳 Suitcase (2–8, 17–23)</span>
+      <span data-filter="backpack">🎒 Backpack (9–16)</span>
+      <span data-filter="alerts">📒 Alerts</span>
+    </div>
+    <label class="search-wrap" aria-label="Search itinerary">
+      <input id="search-input" type="search" placeholder="Filter: ramen, bus, check-out…" autocomplete="off">
+      <button type="button" id="search-clear" hidden aria-label="Clear search">✕</button>
+    </label>
+  </div>
+  <p id="filter-status" class="filter-status" hidden></p>
 
-<section id="kanazawa"><h3 class="city">Kanazawa <span lang="ja">金沢</span></h3><div class="deck">
-<article id="d9"><img src="https://www.agoda.com/wp-content/uploads/2024/01/Kanazawa-cover-1049x700.jpg" alt="Kanazawa" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>9</b><p><small>Sat 2 Jan</small>To Kanazawa</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Kyoto check-out 11:00</li><li>🚌 Travel about 2 h 15. Check-in 15:00</li><li>🌳 🏯 Kanazawa Castle Park</li><li>🏙️ Higashi Chaya District</li><li>🍵 Gold leaf soft-serve 📕</li><li>D.T. Suzuki Museum (maybe)</li><li>🥩 <a href="https://maps.app.goo.gl/fvaU6m65EHDme27w8">Gotengo Karasuma, Kyoto</a></li><li>🧳 Luggage: send Kyoto to Tokyo</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/agora-kanazawa.html">🏨 Stay: Hotel AMANEK Kanazawa</a></article>
-<article id="d10"><div class="top"><b>10</b><p><small>Sun 3 Jan</small>Explore Kanazawa</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>⛩️ Myoryuji (Ninja Temple), check reservation 📕</li><li>🥷 Nagamachi Samurai District</li><li>📍 21st Century Museum</li><li>🌳 Kenrokuen Garden</li><li>🍱 Must try: snow crab and Kanazawa oden</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/agora-kanazawa.html">🏨 Stay: Hotel AMANEK Kanazawa</a></article>
-</div></section>
+  <div class="jump" aria-label="Jump to day">
+    <a href="#d1" aria-label="Day 1">1</a><a href="#d2" aria-label="Day 2">2</a><a href="#d3" aria-label="Day 3">3</a><a href="#d4" aria-label="Day 4">4</a><a href="#d5" aria-label="Day 5">5</a><a href="#d6" aria-label="Day 6">6</a><a href="#d7" aria-label="Day 7">7</a><a href="#d8" aria-label="Day 8">8</a><a href="#d9" aria-label="Day 9">9</a><a href="#d10" aria-label="Day 10">10</a><a href="#d11" aria-label="Day 11">11</a><a href="#d12" aria-label="Day 12">12</a><a href="#d13" aria-label="Day 13">13</a><a href="#d14" aria-label="Day 14">14</a><a href="#d15" aria-label="Day 15">15</a><a href="#d16" aria-label="Day 16">16</a><a href="#d17" aria-label="Day 17">17</a><a href="#d18" aria-label="Day 18">18</a><a href="#d19" aria-label="Day 19">19</a><a href="#d20" aria-label="Day 20">20</a><a href="#d21" aria-label="Day 21">21</a><a href="#d22" aria-label="Day 22">22</a><a href="#d23" aria-label="Day 23">23</a>
+  </div>
+  <p class="hint">Swipe sideways through each city. Tap any line to check it off.</p>
 
-<section id="takayama"><h3 class="city">Takayama <span lang="ja">高山</span></h3><div class="deck">
-<article id="d11"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL66ARFA6I55RoU13KvU44ScYvwCsdM5yO6xyHL2QeXQWcmbJctPtD8KM&amp;s=10" alt="Shirakawa-go" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>11</b><p><small>Mon 4 Jan</small>Shirakawa-go to Takayama</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li class="note">🚌 Bus 09:40 from Kanazawa Station West Exit, stop 4</li><li>Arrive 11:05, about 3 hours in the village</li><li class="sub">🌳 Photo spots</li><li>Ogimachi Castle deck: the classic panorama, a must</li><li>Three Houses: minimal snowy composition, early</li><li>Deai Bridge: morning or blue hour</li><li>Wada House: thatched roof, mornings are quieter</li><li>Wooden walkway: raised view to Wada House</li><li>Gassho-zukuri Minka-en: open-air museum, about 9–16</li><li class="sub">Evening</li><li>🚌 Bus to Takayama, about 45 min. Check-in 16:00</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/ryokan-kaminaka.en-us.html">🏨 Stay: Ryokan Kaminaka</a></article>
-<article id="d12"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF9Xj71CBa-jScE5sF6sCE1g-i7pDECchSZek7YrkNIon0elLs0aANKUIv&amp;s=10" alt="Takayama" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>12</b><p><small>Tue 5 Jan</small>Explore Takayama</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Kaminaka check-out 10:00, AMANEK check-in 15:00</li><li>⛺ Miyagawa and Jinya-mae morning markets (weather)</li><li>🏘️ Sanmachi Suji</li><li>🍶 Onoya and 🍶 Harada breweries</li><li>📍 Tofu Cuisine Noguchiya</li><li>📍 Takayama Jinya</li><li>⛩️ Hida Kokubun-ji</li><li>⛩️ Sakurayama Hachimangu and Higashiyama walk</li><li>📍 Festival Floats Hall</li><li>Optional: 📍 Ikada Bridge, 🏘️ Hida no Sato</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/hoteruamanekufei-tuo-gao-shan.en-us.html">🏨 Stay: Hotel AMANEK Hida Takayama</a></article>
-</div></section>
+  <section id="flight">
+    <h3 class="city">Flight <span lang="ja">空</span></h3>
+    <div class="deck">
+      <article id="d1"><div class="top"><b>1</b><p><small>Fri 25 Dec</small>Frankfurt to Tokyo</p></div><ul><li>✈️ Depart Frankfurt (FRA) 11:35</li><li>✈️ Arrive Tokyo Haneda 26 Dec 08:45</li></ul></article>
+    </div>
+  </section>
 
-<section id="kawaguchiko"><h3 class="city">Kawaguchiko <span lang="ja">河口湖</span></h3><div class="deck">
-<article id="d13"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTwl49KEj9TAORjepj6-7Y-PEbMN16lgsrX2UqcAo5q_Xt__qrhF0kyRc&amp;s=10" alt="Mount Fuji and Kawaguchiko" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>13</b><p><small>Wed 6 Jan</small>To Mount Fuji</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li class="note">🍋 Check-out 07:40. Meet 08:40 at Takayama Station</li><li>🚌 Bus 5.5–6 h, arrive about 14:00. Check-in 15:00</li><li>⛩️ Chureito Pagoda</li><li>📍 Fuji-Q Highland (maybe)</li><li>🚡 Panoramic Ropeway (maybe)</li><li class="sub">Photo spots</li><li><a href="https://www.locationscout.net/japan/50011-lawson-at-mt-fuji/123292">Lawson and Fuji</a></li><li><a href="https://www.locationscout.net/japan/50069-tenku-no-torii-fujikawaguchiko/123520">Tenku-no Torii</a></li><li><a href="https://www.locationscout.net/japan/50017-street-with-view-on-mount-fuji-fujiyoshida/123304">Fujiyoshida street</a></li><li><a href="https://www.locationscout.net/japan/3611-mount-fuji/24916">Pagoda view</a></li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/plaza-inn-kawaguchiko.en-us.html">🏨 Stay: Plaza Inn Kawaguchiko</a></article>
-</div></section>
+  <section id="osaka">
+    <h3 class="city">Osaka <span lang="ja">大阪</span></h3>
+    <div class="deck">
+      <article id="d2"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaG9_2z7DlRDIGXi33v25Aiq4QXkkLtpeabRhwuFcrzrcJxgw4KiWtHKEh&amp;s=10" alt="Osaka" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>2</b><p><small>Sat 26 Dec</small>Arrive in Osaka</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>✈️ Fly Haneda 11:00 to Itami 12:10</li><li>🚌 Limousine bus to Fukushima station, then 🦶 walk</li><li>🏨 Check-in 16:00</li><li>🔭 Umeda Sky Building 📒</li><li>🏙️ Dotonbori</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/curasion-oyodonaka.en-gb.html">🏨 Stay: Curasion Oyodonaka</a></article>
+      <article id="d3"><div class="top"><b>3</b><p><small>Sun 27 Dec</small>Explore Osaka</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🏯 Osaka Castle</li><li>⛩️ Namba Yasaka Shrine</li><li>🍵 Bear Paw Cafe and Rikuro’s cheesecake</li><li>⛺ Kuromon Ichiba Market</li><li>⛩️ Shitennoji</li><li>🔭 Tsutenkaku Tower</li><li>🏙️ Shinsekai</li><li>🍱 <a href="https://maps.app.goo.gl/jtv79MUR2gP6yRsZ6">Takoyaki Wanaka</a></li><li>🍱 <a href="https://maps.app.goo.gl/bj2teMSL3uRFumL87">Kushikatsu Daruma</a> for dinner</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/curasion-oyodonaka.en-gb.html">🏨 Stay: Curasion Oyodonaka</a></article>
+    </div>
+  </section>
 
-<section id="hakone"><h3 class="city">Hakone <span lang="ja">箱根</span></h3><div class="deck">
-<article id="d14"><img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/24cb620d81dade724d0cf73723b138f1c28aeedde155e30e33ec76d6fafa5bae.jpg" alt="Hakone" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>14</b><p><small>Thu 7 Jan</small>Onsen night in Hakone</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Check-out 10:00, 🚌 travel 1.5–2 h</li><li>Check-in 15:00</li><li>🏞️ Lake Ashi 🆓 and pirate ship 💰</li><li>⛩️ Hakone Shrine 🆓 and torii 🆓</li><li>🚡 Hakone Ropeway 💰</li><li>🌳 Owakudani volcanic valley (🆓 / food 💰)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tensui-saryo.html">🏨 Stay: Tensui Saryo</a></article>
-</div></section>
+  <section id="kyoto">
+    <h3 class="city">Kyoto <span lang="ja">京都</span></h3>
+    <div class="deck">
+      <article id="d4"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCKCrUUW-J9h6ysyvLJjoTmz3agzJbeXPq2CU08myYYbwPwzWjMdGOqwDl&amp;s=10" alt="Kyoto" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>4</b><p><small>Mon 28 Dec</small>Nara, then Kyoto</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="note">Early check-out in Osaka, 10:00</li><li>🚌 Train to Nara, 30–40 min</li><li>⛩️ Kofuku-ji Temple</li><li>⛺ <a href="https://maps.app.goo.gl/yhe6uKZZpN75otpi6">Nakatanidou</a> 🍡 yomogi mochi</li><li>🦌🌳 Nara Park</li><li>⛩️ Nandaimon</li><li>⛩️ Todai-ji Great Buddha Hall</li><li>⛩️ Nigatsu-do and ⛩️ Sangatsu-do</li><li>⛩️ Kasuga Taisha</li><li><a href="https://maps.app.goo.gl/tiWm9Q4Quu3bGBS98">Nara walking route</a></li><li>🎧 <a href="https://izi.travel/en/3985-visit-must-see-places-city-nara/en">Nara audio tour</a></li><li>🚃 <a href="https://ars-kintetsutk.triplabo.com/activity/en/LINKTIVITY-7YN1Z">Kintetsu train</a></li><li>🚌 Travel to Kyoto, about 30 min. Check-in 15:00</li><li>🧳 Luggage: send and receive Osaka to Kyoto</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
+      <article id="d5"><div class="top"><b>5</b><p><small>Tue 29 Dec</small>Arashiyama</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⛩️ Tenryu-ji Temple</li><li>🌳 Bamboo Grove</li><li>🏘️ Saga-Toriimoto preserved street</li><li>⛩️ Adashino Nenbutsuji</li><li>🌳 Taxi to Togetsukyo Bridge and riverside</li><li>🐒 Arashiyama Monkey Park</li><li class="note">Book Chopsticks Studio Kyoto, allow 1 hour</li><li>🍜 Rennosuke, Michelin ramen</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
+      <article id="d6"><div class="top"><b>6</b><p><small>Wed 30 Dec</small>Fushimi Inari and markets</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="sub">Morning, 07:30–10:00</li><li>⛩️ Fushimi Inari Taisha (part way up is enough)</li><li class="sub">Afternoon</li><li>🚃 Train to central Kyoto (over 5 km, don’t walk)</li><li>⛺ Nishiki Market (holiday hours may apply)</li><li>🏘️ Teramachi and Shinkyogoku streets</li><li>🍜 Chao Chao Gyoza</li><li class="sub">Evening</li><li>🍱 Dinner and stroll in Pontocho</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
+      <article id="d7"><div class="top"><b>7</b><p><small>Thu 31 Dec</small>New Year’s Eve</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⛩️ Hokanji Pagoda</li><li>⛩️ Ninenzaka and ⛩️ Sannenzaka</li><li>⛩️ Kiyomizu-dera</li><li>⛩️ Yasaka Shrine</li><li><a href="https://maps.app.goo.gl/r4vHe9EafZri1yEf7">Route map</a></li><li><a href="https://www.locationscout.net/japan/45221-hokanji-temple-kyoto/109574">Pagoda photo spot</a></li><li class="note">📒 🍱 Soba Teuchi Takahashi, 20:00 (booked)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
+      <article id="d8"><div class="top"><b>8</b><p><small>Fri 1 Jan</small>New Year’s Day</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="sub">Morning</li><li>🏯 <a href="http://nijo-jocastle.city.kyoto.lg.jp">Nijo Castle</a> grounds and gardens</li><li class="note">Ninomaru and Honmaru palaces closed 1–3 Jan</li><li class="sub">Afternoon</li><li>⛩️ Shimogamo Shrine, expect queues</li><li>Taxi or transit between the two</li><li><a href="https://maps.app.goo.gl/dxjJYuUD5tDo85g89">Route map</a></li><li class="sub">Only if time allows</li><li>⛩️ Nanzen-ji, Kennin-ji, Ginkaku-ji</li><li>⛩️ Kinkaku-ji (far north)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">🏨 Stay: Stay SAKURA Kyoto Ryu</a></article>
+    </div>
+  </section>
 
-<section id="tokyo"><h3 class="city">Tokyo <span lang="ja">東京</span></h3><div class="deck">
-<article id="d15"><img src="https://media.istockphoto.com/id/2215493359/photo/aerial-view-of-tokyo-cityscape-with-fuji-mountain-in-japan.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=2f5uTGsHR0ORPYezw15Qrlgl0OaHTiKGkC7WjtmWXgA=" alt="Tokyo" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>15</b><p><small>Fri 8 Jan</small>Arrive in Shibuya</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Check-out 10:00</li><li>🚃 Romancecar 15:13 Hakone-Yumoto, 16:46 Shinjuku</li><li>Check-in 16:00</li><li>🐕 Hachiko and 🏙️ Shibuya Crossing</li><li>Shibuya PARCO</li><li>🍱 Dinner: Sakaba Tsumugido</li><li class="sub">Evening</li><li>📸 Center-Gai, 🍶 Dogenzaka, 🍱 Nonbei Yokocho</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d16"><div class="top"><b>16</b><p><small>Sat 9 Jan</small>Harajuku and Omotesando</p><span class="bag" title="Backpack until suitcase arrives" aria-label="Backpack until suitcase arrives">🎒</span></div><ul><li>⛩️ Meiji Jingu and 🌳 Yoyogi Park</li><li>🏙️ Takeshita Street</li><li>📸 🏙️ Cat Street and Omotesando (best street-style shoot)</li><li>🏙️ Metropolitan Government Building</li><li class="note">🏙️ Book Shibuya Sky (your note says 25 Dec)</li><li>🍱 Dinner: sushi or yakitori, then 🍶 cocktails</li><li>🧳 Luggage: receive from Kyoto</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d17"><div class="top"><b>17</b><p><small>Sun 10 Jan</small>Ginza watch shopping</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⌚ GINZA RASIN</li><li>⌚ WATCHNIAN</li><li>⌚ COMMIT GINZA</li><li>⌚ OKURA</li><li>⌚ Rolex, Cartier, Omega, Grand Seiko</li><li>🛍️ Ginza Six, UNIQLO, Itoya</li><li>Sushi lunch, wagyu dinner</li><li class="note">Compare reference, condition, service history, box, papers, warranty, tax-free price</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d18"><div class="top"><b>18</b><p><small>Mon 11 Jan</small>Asakusa and teamLab</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="sub">Morning</li><li>⛩️ Senso-ji and 🏙️ Nakamise Street</li><li>🍱 Lunch: tempura or monjayaki</li><li class="sub">Early afternoon</li><li>🗼 Tokyo Skytree 🔭 and 🛍️ Solamachi</li><li class="note">🚌 Leave for Toyosu by 15:15–15:30</li><li>📒 teamLab Planets, 16:30–17:00</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d19"><div class="top"><b>19</b><p><small>Tue 12 Jan</small>Nakano and Shinjuku</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🏙️ Nakano Broadway: ⌚ watches, 🛍️ manga, retro toys</li><li>🛍️ Shinjuku shops and 🍵 coffee</li><li>🏙️ Omoide Yokocho 🍱 yakitori</li><li>Kabukicho and Godzilla Head</li><li>Golden Gai</li><li>Government Building views (check hours)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d20"><div class="top"><b>20</b><p><small>Wed 13 Jan</small>Gotokuji and Shimokitazawa</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⛩️ Gotokuji cat temple</li><li>🐱 Lucky-cat Setagaya Line train</li><li>🏙️ Shimokitazawa 🛍️ vintage, 🍵 records, cafés</li><li>🍱 Dinner there or in Shibuya</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d21"><div class="top"><b>21</b><p><small>Thu 14 Jan</small>Mitaka and Kichijoji</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🚌 🌳 Inokashira Park</li><li>🍱 Lunch nearby</li><li>❤️ <a href="https://maps.app.goo.gl/KSqFyd7YY2rMgaDF8">Ghibli Museum</a>, 14:00</li><li>🛍️ Kichijoji streets</li><li>🏙️ Harmonica Yokocho</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-<article id="d22"><div class="top"><b>22</b><p><small>Fri 15 Jan</small>Farewell dinner</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🍵 Breakfast and 🛍️ last shopping</li><li>🏙️ Roppongi Hills and 🔭 Mori Tower</li><li>🗼 Tokyo Tower and 📸 Shibakoen photos</li><li>🔭 Luftbaum sunset views</li><li>🍱 Omakase, wagyu or kaiseki, then 🍶 cocktails</li><li class="sub">Ideas</li><li>Ginza Happo seafood buffet</li><li>Stellar Garden sky bar</li><li>Gyumon halal wagyu ramen</li><li>Yatai Ramen Shunyacchan</li><li>Fukuzuka</li><li>Teppanyaki Yebisu</li><li>Kappabashi Kitchen Town</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
-</div></section>
+  <section id="kanazawa">
+    <h3 class="city">Kanazawa <span lang="ja">金沢</span></h3>
+    <div class="deck">
+      <article id="d9"><img src="https://www.agoda.com/wp-content/uploads/2024/01/Kanazawa-cover-1049x700.jpg" alt="Kanazawa" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>9</b><p><small>Sat 2 Jan</small>To Kanazawa</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Kyoto check-out 11:00</li><li>🚌 Travel about 2 h 15. Check-in 15:00</li><li>🌳 🏯 Kanazawa Castle Park</li><li>🏙️ Higashi Chaya District</li><li>🍵 Gold leaf soft-serve 📕</li><li>D.T. Suzuki Museum (maybe)</li><li>🥩 <a href="https://maps.app.goo.gl/fvaU6m65EHDme27w8">Gotengo Karasuma, Kyoto</a></li><li>🧳 Luggage: send Kyoto to Tokyo</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/agora-kanazawa.html">🏨 Stay: Hotel AMANEK Kanazawa</a></article>
+      <article id="d10"><div class="top"><b>10</b><p><small>Sun 3 Jan</small>Explore Kanazawa</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>⛩️ Myoryuji (Ninja Temple), check reservation 📕</li><li>🥷 Nagamachi Samurai District</li><li>📍 21st Century Museum</li><li>🌳 Kenrokuen Garden</li><li>🍱 Must try: snow crab and Kanazawa oden</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/agora-kanazawa.html">🏨 Stay: Hotel AMANEK Kanazawa</a></article>
+    </div>
+  </section>
 
-<section><h3 class="city">Flight <span lang="ja">空</span></h3><div class="deck">
-<article id="d23"><div class="top"><b>23</b><p><small>Sat 16 Jan</small>Home to Frankfurt</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🏨 Check out 10:00</li><li>✈️ Haneda 10:40, Frankfurt 17:30</li></ul></article>
-</div></section>
+  <section id="takayama">
+    <h3 class="city">Takayama <span lang="ja">高山</span></h3>
+    <div class="deck">
+      <article id="d11"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL66ARFA6I55RoU13KvU44ScYvwCsdM5yO6xyHL2QeXQWcmbJctPtD8KM&amp;s=10" alt="Shirakawa-go" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>11</b><p><small>Mon 4 Jan</small>Shirakawa-go to Takayama</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li class="note">🚌 Bus 09:40 from Kanazawa Station West Exit, stop 4</li><li>Arrive 11:05, about 3 hours in the village</li><li class="sub">🌳 Photo spots</li><li>Ogimachi Castle deck: the classic panorama, a must</li><li>Three Houses: minimal snowy composition, early</li><li>Deai Bridge: morning or blue hour</li><li>Wada House: thatched roof, mornings are quieter</li><li>Wooden walkway: raised view to Wada House</li><li>Gassho-zukuri Minka-en: open-air museum, about 9–16</li><li class="sub">Evening</li><li>🚌 Bus to Takayama, about 45 min. Check-in 16:00</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/ryokan-kaminaka.en-us.html">🏨 Stay: Ryokan Kaminaka</a></article>
+      <article id="d12"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF9Xj71CBa-jScE5sF6sCE1g-i7pDECchSZek7YrkNIon0elLs0aANKUIv&amp;s=10" alt="Takayama" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>12</b><p><small>Tue 5 Jan</small>Explore Takayama</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Kaminaka check-out 10:00, AMANEK check-in 15:00</li><li>⛺ Miyagawa and Jinya-mae morning markets (weather)</li><li>🏘️ Sanmachi Suji</li><li>🍶 Onoya and 🍶 Harada breweries</li><li>📍 Tofu Cuisine Noguchiya</li><li>📍 Takayama Jinya</li><li>⛩️ Hida Kokubun-ji</li><li>⛩️ Sakurayama Hachimangu and Higashiyama walk</li><li>📍 Festival Floats Hall</li><li>Optional: 📍 Ikada Bridge, 🏘️ Hida no Sato</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/hoteruamanekufei-tuo-gao-shan.en-us.html">🏨 Stay: Hotel AMANEK Hida Takayama</a></article>
+    </div>
+  </section>
 
-<h2 id="hotels">Hotels</h2><table><tr><td><a href="https://www.booking.com/hotel/jp/curasion-oyodonaka.en-gb.html">Curasion Oyodonaka</a><small>26–28 Dec</small></td><td>€158</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">Stay SAKURA Kyoto Ryu</a><small>28 Dec–2 Jan</small></td><td>€452</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/agora-kanazawa.html">Hotel AMANEK Kanazawa</a><small>2–4 Jan</small></td><td>€98.95</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/ryokan-kaminaka.en-us.html">Ryokan Kaminaka</a><small>4–5 Jan</small></td><td>€158</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/hoteruamanekufei-tuo-gao-shan.en-us.html">Hotel AMANEK Hida Takayama</a><small>5–6 Jan</small></td><td>€80</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/plaza-inn-kawaguchiko.en-us.html">Plaza Inn Kawaguchiko</a><small>6–7 Jan</small></td><td>€69</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/tensui-saryo.html">Tensui Saryo</a><small>7–8 Jan</small></td><td>€380</td></tr><tr><td><a href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">Tabi Base Shibuya</a><small>8–16 Jan</small></td><td>€690</td></tr><tr><td><strong>Total</strong><small></small></td><td><strong>€2,085.95</strong></td></tr></table>
-<h2 id="transport">Transport</h2><table><tr><td>Itami to Osaka hotel<small>26 Dec 🚌</small></td><td>€8</td></tr><tr><td>Osaka to Nara<small>28 Dec 🚃</small></td><td>€10</td></tr><tr><td>Nara to Kyoto<small>28 Dec 🚃</small></td><td>€10</td></tr><tr><td>Kyoto to Kanazawa<small>2 Jan 🚃🚃</small></td><td>€94 / €75</td></tr><tr><td>Kanazawa to Shirakawa-go<small>4 Jan 🚌 📒</small></td><td>€33</td></tr><tr><td>Shirakawa-go to Takayama<small>4 Jan 🚌 📒</small></td><td>€33</td></tr><tr><td>Takayama to Kawaguchiko<small>6 Jan 🚌 📒</small></td><td>€115</td></tr><tr><td>Kawaguchiko to Hakone<small>7 Jan 🚌🚌🚌</small></td><td>€70</td></tr><tr><td>Hakone to Tokyo<small>8 Jan 🚃 📒</small></td><td>€14</td></tr><tr><td>Tokyo to Haneda<small>16 Jan 🚕</small></td><td>€50</td></tr></table>
-<h2 id="toolkit">Toolkit</h2><p class="sos">Police <a href="tel:110">110</a>. Fire and ambulance <a href="tel:119">119</a>.</p><h3>Getting around</h3><ul><li>Google Maps, NAVITIME</li><li>Suica, SmartEX</li><li>Uber, GO Taxi</li><li>Organic Maps (offline)</li></ul><h3>Language</h3><ul><li>Google Translate, Google Lens, DeepL</li><li>LINE</li></ul><h3>Food and tickets</h3><ul><li>Tabelog, Gurunavi, Hot Pepper</li><li>Klook, GetYourGuide</li></ul><h3>Stays and data</h3><ul><li>Booking.com, Agoda, Rakuten Travel</li><li>eSIM: Airalo, Ubigi, Holafly</li></ul><h3>Money and luggage</h3><ul><li>Wise, Revolut, XE, Seven Bank ATMs</li><li>ecbo cloak, Yamato Transport</li></ul><h3>Safety and official</h3><ul><li>Safety tips, Weathernews</li><li>Visit Japan Web, JNTO</li></ul>
-<h2 id="lists">To book</h2><ul><li>Rennosuke, Michelin ramen</li><li>Chao Chao Gyoza</li><li>Gotengo Karasuma, beef skewers</li><li>Tsune Zushi, Tokyo</li><li>Yoshino Sushi Arakawa, Tokyo</li><li>Matsushima, Tokyo</li><li>Danshaku, Kanazawa</li></ul>
-<h2>Shopping and fun</h2><ul><li>Birthdate newspaper and personal postcards, Lawson print</li><li>Cat balls magazine</li><li>Sketchbook for station stamps</li><li>Off cosme, Shinjuku</li><li>Ceramics, dengama</li><li>Yatsuhashi, possibly</li><li>BIC retro camera toy</li></ul>
-</main><footer>Arigatou gozaimasu</footer></body></html>
+  <section id="kawaguchiko">
+    <h3 class="city">Kawaguchiko <span lang="ja">河口湖</span></h3>
+    <div class="deck">
+      <article id="d13"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTwl49KEj9TAORjepj6-7Y-PEbMN16lgsrX2UqcAo5q_Xt__qrhF0kyRc&amp;s=10" alt="Mount Fuji and Kawaguchiko" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>13</b><p><small>Wed 6 Jan</small>To Mount Fuji</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li class="note">🍋 Check-out 07:40. Meet 08:40 at Takayama Station</li><li>🚌 Bus 5.5–6 h, arrive about 14:00. Check-in 15:00</li><li>⛩️ Chureito Pagoda</li><li>📍 Fuji-Q Highland (maybe)</li><li>🚡 Panoramic Ropeway (maybe)</li><li class="sub">Photo spots</li><li><a href="https://www.locationscout.net/japan/50011-lawson-at-mt-fuji/123292">Lawson and Fuji</a></li><li><a href="https://www.locationscout.net/japan/50069-tenku-no-torii-fujikawaguchiko/123520">Tenku-no Torii</a></li><li><a href="https://www.locationscout.net/japan/50017-street-with-view-on-mount-fuji-fujiyoshida/123304">Fujiyoshida street</a></li><li><a href="https://www.locationscout.net/japan/3611-mount-fuji/24916">Pagoda view</a></li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/plaza-inn-kawaguchiko.en-us.html">🏨 Stay: Plaza Inn Kawaguchiko</a></article>
+    </div>
+  </section>
+
+  <section id="hakone">
+    <h3 class="city">Hakone <span lang="ja">箱根</span></h3>
+    <div class="deck">
+      <article id="d14"><img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=400%2Cheight=265%2Cdpr=2/tour_img/24cb620d81dade724d0cf73723b138f1c28aeedde155e30e33ec76d6fafa5bae.jpg" alt="Hakone" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>14</b><p><small>Thu 7 Jan</small>Onsen night in Hakone</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Check-out 10:00, 🚌 travel 1.5–2 h</li><li>Check-in 15:00</li><li>🏞️ Lake Ashi 🆓 and pirate ship 💰</li><li>⛩️ Hakone Shrine 🆓 and torii 🆓</li><li>🚡 Hakone Ropeway 💰</li><li>🌳 Owakudani volcanic valley (🆓 / food 💰)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tensui-saryo.html">🏨 Stay: Tensui Saryo</a></article>
+    </div>
+  </section>
+
+  <section id="tokyo">
+    <h3 class="city">Tokyo <span lang="ja">東京</span></h3>
+    <div class="deck">
+      <article id="d15"><img src="https://media.istockphoto.com/id/2215493359/photo/aerial-view-of-tokyo-cityscape-with-fuji-mountain-in-japan.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=2f5uTGsHR0ORPYezw15Qrlgl0OaHTiKGkC7WjtmWXgA=" alt="Tokyo" loading="lazy" referrerpolicy="no-referrer"><div class="top"><b>15</b><p><small>Fri 8 Jan</small>Arrive in Shibuya</p><span class="bag" title="Backpack only" aria-label="Backpack only">🎒</span></div><ul><li>🏨 Check-out 10:00</li><li>🚃 Romancecar 15:13 Hakone-Yumoto, 16:46 Shinjuku</li><li>Check-in 16:00</li><li>🐕 Hachiko and 🏙️ Shibuya Crossing</li><li>Shibuya PARCO</li><li>🍱 Dinner: Sakaba Tsumugido</li><li class="sub">Evening</li><li>📸 Center-Gai, 🍶 Dogenzaka, 🍱 Nonbei Yokocho</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d16"><div class="top"><b>16</b><p><small>Sat 9 Jan</small>Harajuku and Omotesando</p><span class="bag" title="Backpack until suitcase arrives" aria-label="Backpack until suitcase arrives">🎒</span></div><ul><li>⛩️ Meiji Jingu and 🌳 Yoyogi Park</li><li>🏙️ Takeshita Street</li><li>📸 🏙️ Cat Street and Omotesando (best street-style shoot)</li><li>🏙️ Metropolitan Government Building</li><li class="note">🏙️ Book Shibuya Sky (your note says 25 Dec)</li><li>🍱 Dinner: sushi or yakitori, then 🍶 cocktails</li><li>🧳 Luggage: receive from Kyoto</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d17"><div class="top"><b>17</b><p><small>Sun 10 Jan</small>Ginza watch shopping</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⌚ GINZA RASIN</li><li>⌚ WATCHNIAN</li><li>⌚ COMMIT GINZA</li><li>⌚ OKURA</li><li>⌚ Rolex, Cartier, Omega, Grand Seiko</li><li>🛍️ Ginza Six, UNIQLO, Itoya</li><li>Sushi lunch, wagyu dinner</li><li class="note">Compare reference, condition, service history, box, papers, warranty, tax-free price</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d18"><div class="top"><b>18</b><p><small>Mon 11 Jan</small>Asakusa and teamLab</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li class="sub">Morning</li><li>⛩️ Senso-ji and 🏙️ Nakamise Street</li><li>🍱 Lunch: tempura or monjayaki</li><li class="sub">Early afternoon</li><li>🗼 Tokyo Skytree 🔭 and 🛍️ Solamachi</li><li class="note">🚌 Leave for Toyosu by 15:15–15:30</li><li>📒 teamLab Planets, 16:30–17:00</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d19"><div class="top"><b>19</b><p><small>Tue 12 Jan</small>Nakano and Shinjuku</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🏙️ Nakano Broadway: ⌚ watches, 🛍️ manga, retro toys</li><li>🛍️ Shinjuku shops and 🍵 coffee</li><li>🏙️ Omoide Yokocho 🍱 yakitori</li><li>Kabukicho and Godzilla Head</li><li>Golden Gai</li><li>Government Building views (check hours)</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d20"><div class="top"><b>20</b><p><small>Wed 13 Jan</small>Gotokuji and Shimokitazawa</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>⛩️ Gotokuji cat temple</li><li>🐱 Lucky-cat Setagaya Line train</li><li>🏙️ Shimokitazawa 🛍️ vintage, 🍵 records, cafés</li><li>🍱 Dinner there or in Shibuya</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d21"><div class="top"><b>21</b><p><small>Thu 14 Jan</small>Mitaka and Kichijoji</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🚌 🌳 Inokashira Park</li><li>🍱 Lunch nearby</li><li>❤️ <a href="https://maps.app.goo.gl/KSqFyd7YY2rMgaDF8">Ghibli Museum</a>, 14:00</li><li>🛍️ Kichijoji streets</li><li>🏙️ Harmonica Yokocho</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+      <article id="d22"><div class="top"><b>22</b><p><small>Fri 15 Jan</small>Farewell dinner</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🍵 Breakfast and 🛍️ last shopping</li><li>🏙️ Roppongi Hills and 🔭 Mori Tower</li><li>🗼 Tokyo Tower and 📸 Shibakoen photos</li><li>🔭 Luftbaum sunset views</li><li>🍱 Omakase, wagyu or kaiseki, then 🍶 cocktails</li><li class="sub">Ideas</li><li>Ginza Happo seafood buffet</li><li>Stellar Garden sky bar</li><li>Gyumon halal wagyu ramen</li><li>Yatai Ramen Shunyacchan</li><li>Fukuzuka</li><li>Teppanyaki Yebisu</li><li>Kappabashi Kitchen Town</li></ul><a class="hotel" href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">🏨 Stay: Tabi Base Shibuya</a></article>
+    </div>
+  </section>
+
+  <section>
+    <h3 class="city">Flight <span lang="ja">空</span></h3>
+    <div class="deck">
+      <article id="d23"><div class="top"><b>23</b><p><small>Sat 16 Jan</small>Home to Frankfurt</p><span class="bag" title="Suitcase" aria-label="Suitcase">🧳</span></div><ul><li>🏨 Check out 10:00</li><li>✈️ Haneda 10:40, Frankfurt 17:30</li></ul></article>
+    </div>
+  </section>
+
+  <h2 id="converter">Currency converter</h2>
+  <div class="converter-card">
+    <div class="conv-fields">
+      <label>EUR (€)
+        <input id="conv-eur" type="number" inputmode="decimal" step="any" placeholder="0" value="10">
+      </label>
+      <button type="button" id="conv-swap" class="conv-swap" aria-label="Swap currencies">⇄</button>
+      <label>JPY (¥)
+        <input id="conv-jpy" type="number" inputmode="decimal" step="any" placeholder="0">
+      </label>
+    </div>
+    <div class="conv-chips">
+      <button type="button" data-jpy="500">¥500</button>
+      <button type="button" data-jpy="1000">¥1,000</button>
+      <button type="button" data-jpy="2000">¥2,000</button>
+      <button type="button" data-jpy="5000">¥5,000</button>
+      <button type="button" data-jpy="10000">¥10,000</button>
+      <button type="button" data-jpy="50000">¥50,000</button>
+    </div>
+    <div class="conv-rate-row">
+      <label>1 EUR = <input id="conv-rate" type="number" inputmode="decimal" step="0.1" min="1" value="163"> JPY</label>
+      <small>Saved on device</small>
+    </div>
+  </div>
+
+  <h2 id="hotels">Hotels</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><td><a href="https://www.booking.com/hotel/jp/curasion-oyodonaka.en-gb.html">Curasion Oyodonaka</a><small>26–28 Dec</small></td><td>€158</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/stay-sakura-jing-du-xi-ben-yuan-si-long.en-us.html">Stay SAKURA Kyoto Ryu</a><small>28 Dec–2 Jan</small></td><td>€452</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/agora-kanazawa.html">Hotel AMANEK Kanazawa</a><small>2–4 Jan</small></td><td>€98.95</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/ryokan-kaminaka.en-us.html">Ryokan Kaminaka</a><small>4–5 Jan</small></td><td>€158</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/hoteruamanekufei-tuo-gao-shan.en-us.html">Hotel AMANEK Hida Takayama</a><small>5–6 Jan</small></td><td>€80</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/plaza-inn-kawaguchiko.en-us.html">Plaza Inn Kawaguchiko</a><small>6–7 Jan</small></td><td>€69</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/tensui-saryo.html">Tensui Saryo</a><small>7–8 Jan</small></td><td>€380</td></tr>
+      <tr><td><a href="https://www.booking.com/hotel/jp/tibibaseshibui-gu.en-us.html">Tabi Base Shibuya</a><small>8–16 Jan</small></td><td>€690</td></tr>
+      <tr class="total-row"><td><strong>Total</strong></td><td><strong>€2,085.95</strong></td></tr>
+    </table>
+  </div>
+
+  <h2 id="transport">Transport</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><td>Itami to Osaka hotel<small>26 Dec 🚌</small></td><td>€8</td></tr>
+      <tr><td>Osaka to Nara<small>28 Dec 🚃</small></td><td>€10</td></tr>
+      <tr><td>Nara to Kyoto<small>28 Dec 🚃</small></td><td>€10</td></tr>
+      <tr><td>Kyoto to Kanazawa<small>2 Jan 🚃🚃</small></td><td>€94 / €75</td></tr>
+      <tr><td>Kanazawa to Shirakawa-go<small>4 Jan 🚌 📒</small></td><td>€33</td></tr>
+      <tr><td>Shirakawa-go to Takayama<small>4 Jan 🚌 📒</small></td><td>€33</td></tr>
+      <tr><td>Takayama to Kawaguchiko<small>6 Jan 🚌 📒</small></td><td>€115</td></tr>
+      <tr><td>Kawaguchiko to Hakone<small>7 Jan 🚌🚌🚌</small></td><td>€70</td></tr>
+      <tr><td>Hakone to Tokyo<small>8 Jan 🚃 📒</small></td><td>€14</td></tr>
+      <tr><td>Tokyo to Haneda<small>16 Jan 🚕</small></td><td>€50</td></tr>
+    </table>
+  </div>
+
+  <h2 id="toolkit">Toolkit</h2>
+  <p class="sos">Police <a href="tel:110">110</a> · Fire &amp; ambulance <a href="tel:119">119</a></p>
+  <div class="toolkit-grid">
+    <div><h3>Getting around</h3><ul><li>Google Maps, NAVITIME</li><li>Suica, SmartEX</li><li>Uber, GO Taxi</li><li>Organic Maps (offline)</li></ul></div>
+    <div><h3>Language</h3><ul><li>Google Translate, Google Lens, DeepL</li><li>LINE</li></ul></div>
+    <div><h3>Food and tickets</h3><ul><li>Tabelog, Gurunavi, Hot Pepper</li><li>Klook, GetYourGuide</li></ul></div>
+    <div><h3>Stays and data</h3><ul><li>Booking.com, Agoda, Rakuten Travel</li><li>eSIM: Airalo, Ubigi, Holafly</li></ul></div>
+    <div><h3>Money and luggage</h3><ul><li>Wise, Revolut, XE, Seven Bank ATMs</li><li>ecbo cloak, Yamato Transport</li></ul></div>
+    <div><h3>Safety and official</h3><ul><li>Safety tips, Weathernews</li><li>Visit Japan Web, JNTO</li></ul></div>
+  </div>
+
+  <h2 id="lists">To book</h2>
+  <ul class="check-list"><li>Rennosuke, Michelin ramen</li><li>Chao Chao Gyoza</li><li>Gotengo Karasuma, beef skewers</li><li>Tsune Zushi, Tokyo</li><li>Yoshino Sushi Arakawa, Tokyo</li><li>Matsushima, Tokyo</li><li>Danshaku, Kanazawa</li></ul>
+
+  <h2>Shopping and fun</h2>
+  <ul class="check-list"><li>Birthdate newspaper and personal postcards, Lawson print</li><li>Cat balls magazine</li><li>Sketchbook for station stamps</li><li>Off cosme, Shinjuku</li><li>Ceramics, dengama</li><li>Yatsuhashi, possibly</li><li>BIC retro camera toy</li></ul>
+</main>
+
+<footer>
+  <p class="bye">Arigatou gozaimasu</p>
+  <button type="button" id="reset-checks" class="reset-btn">Reset all checks</button>
+  <p id="offline-status" class="offline-status" hidden></p>
+</footer>
+
+<button type="button" id="curr-fab" class="curr-fab" aria-label="Open currency converter" aria-expanded="false" aria-controls="curr-overlay">¥</button>
+
+<div id="curr-overlay" class="curr-overlay" role="dialog" aria-modal="true" aria-labelledby="curr-overlay-title" hidden>
+  <div class="curr-sheet">
+    <div class="curr-sheet-head">
+      <h2 id="curr-overlay-title">EUR ⇄ JPY</h2>
+      <button type="button" id="curr-close" class="curr-close" aria-label="Close currency converter">✕</button>
+    </div>
+    <div class="curr-sheet-body">
+      <label class="curr-big-field">EUR (€)
+        <input id="modal-eur" type="number" inputmode="decimal" step="any" placeholder="0" value="10">
+      </label>
+      <button type="button" id="modal-swap" class="conv-swap curr-swap-big" aria-label="Swap currencies">⇅</button>
+      <label class="curr-big-field">JPY (¥)
+        <input id="modal-jpy" type="number" inputmode="decimal" step="any" placeholder="0">
+      </label>
+      <div class="conv-chips curr-chips-big">
+        <button type="button" data-modal-jpy="500">¥500</button>
+        <button type="button" data-modal-jpy="1000">¥1,000</button>
+        <button type="button" data-modal-jpy="2000">¥2,000</button>
+        <button type="button" data-modal-jpy="5000">¥5,000</button>
+        <button type="button" data-modal-jpy="10000">¥10,000</button>
+        <button type="button" data-modal-jpy="50000">¥50,000</button>
+      </div>
+      <div class="conv-rate-row">
+        <label>1 EUR = <input id="modal-rate" type="number" inputmode="decimal" step="0.1" min="1" value="163"> JPY</label>
+        <small>Saved on device</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
