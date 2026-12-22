@@ -41,3 +41,6 @@ li a{display:inline-block;padding:.35rem 0}
 .hotel{padding-block:1rem}
 small{font-size:.875rem}
 @media(min-width:44rem){.jump{grid-template-columns:repeat(12,1fr)}}
+.luggage-key{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 .8rem;font-size:.9rem;font-weight:600}
+.luggage-key span{background:var(--card);border:1.5px solid var(--ink);padding:.3rem .65rem}
+.bag{margin-left:auto;min-width:3rem;display:grid;place-items:center;border-left:1.5px solid var(--ink);font-size:1.25rem}
