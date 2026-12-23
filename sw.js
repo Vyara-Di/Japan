@@ -1,4 +1,4 @@
-const CACHE = 'jp26-v4';
+const CACHE = 'jp26-v5';
 const ASSETS = ['./', './index.html', './style.css', './app.js'];
 
 self.addEventListener('install', (e) => {
