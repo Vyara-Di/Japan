@@ -182,7 +182,20 @@
     </table>
   </div>
 
-  <h2 id="transport">Transport</h2>
+  <h3 id="driver">Show the driver</h3>
+<div class="drv-list">
+<button type="button" class="drv" data-en="Curasion Oyodonaka" data-ja="Curasion Oyodonaka" data-addr="〒531-0076 大阪府大阪市北区大淀中3-9-4" data-tel="">Curasion Oyodonaka <small>26–28 Dec</small></button>
+<button type="button" class="drv" data-en="Stay SAKURA Kyoto Ryu" data-ja="Stay SAKURA Kyoto 龍" data-addr="京都府京都市下京区柿本町595-123" data-tel="">Stay SAKURA Kyoto Ryu <small>28 Dec–2 Jan</small></button>
+<button type="button" class="drv" data-en="Hotel AMANEK Kanazawa" data-ja="ホテルアマネク金沢" data-addr="〒920-0981 石川県金沢市片町2-25-17" data-tel="076-224-0700">Hotel AMANEK Kanazawa <small>2–4 Jan</small></button>
+<button type="button" class="drv" data-en="Ryokan Kaminaka" data-ja="旅館かみなか" data-addr="岐阜県高山市花岡町1-5" data-tel="">Ryokan Kaminaka <small>4–5 Jan</small></button>
+<button type="button" class="drv" data-en="Hotel AMANEK Hida Takayama" data-ja="ホテルアマネク飛騨高山" data-addr="〒506-0026 岐阜県高山市花里町4-75-3" data-tel="0577-57-7722">Hotel AMANEK Hida Takayama <small>5–6 Jan</small></button>
+<button type="button" class="drv" data-en="Plaza Inn Kawaguchiko" data-ja="プラザINN河口湖" data-addr="〒401-0301 山梨県南都留郡富士河口湖町船津3639-14" data-tel="">Plaza Inn Kawaguchiko <small>6–7 Jan</small></button>
+<button type="button" class="drv" data-en="Tensui Saryo" data-ja="天翠茶寮" data-addr="神奈川県足柄下郡箱根町強羅1320-276" data-tel="0570-062-302">Tensui Saryo <small>7–8 Jan</small></button>
+<button type="button" class="drv" data-en="Tabi Base Shibuya" data-ja="Tabi Base Shibuya" data-addr="〒151-0063 東京都渋谷区富ヶ谷2-18-20 Forest Side Yoyogi Park" data-tel="">Tabi Base Shibuya <small>8–16 Jan</small></button>
+</div>
+<dialog id="drv-dlg"><p lang="ja">すみません、こちらまでお願いします。</p><p lang="ja" class="drv-name"></p><p lang="ja" class="drv-addr"></p><p class="drv-en"></p><p><a class="drv-tel"></a> <a class="drv-map">Open in Maps</a></p><form method="dialog"><button>Close</button></form></dialog>
+
+<h2 id="transport">Transport</h2>
   <div class="table-wrap">
     <table>
       <tr><td>Itami to Osaka hotel<small>26 Dec 🚌</small></td><td>€8</td></tr>
@@ -199,7 +212,17 @@
   </div>
 
   <h2 id="toolkit">Toolkit</h2>
-  <p class="sos">Police <a href="tel:110">110</a> · Fire &amp; ambulance <a href="tel:119">119</a></p>
+  <h3 id="taxrefund">Tax refund (watches and shopping)</h3>
+<ul class="tax">
+<li><b>In the shop:</b> show your passport and pay the price with tax. Minimum ¥5,000 before tax, per store per day.</li>
+<li><b>Until you leave:</b> keep receipts and take the goods out of Japan yourself. Used-up food, drink or cosmetics don’t qualify.</li>
+<li><b>At Haneda, 16 Jan:</b> before security, scan your passport at the tax refund kiosk (or use Visit Japan Web on the airport’s Wi-Fi for this).</li>
+<li><b>Green:</b> done. <b>Red:</b> show the goods to customs, so don’t check them in first.</li>
+<li>Must be done within 90 days of purchase. Ask each shop how and when it pays the money back.</li>
+</ul>
+<p><a href="https://www.customs.go.jp/kaigairyoko/taxrefund_e.html">Official customs page</a></p>
+
+<p class="sos">Police <a href="tel:110">110</a> · Fire &amp; ambulance <a href="tel:119">119</a></p>
   <div class="toolkit-grid">
     <div><h3>Getting around</h3><ul><li>Google Maps, NAVITIME</li><li>Suica, SmartEX</li><li>Uber, GO Taxi</li><li>Organic Maps (offline)</li></ul></div>
     <div><h3>Language</h3><ul><li>Google Translate, Google Lens, DeepL</li><li>LINE</li></ul></div>
@@ -255,5 +278,29 @@
 </div>
 
 <script src="app.js" defer></script>
+<style>
+.drv-list{display:grid;gap:8px;margin:8px 0 24px}
+.drv{font:inherit;text-align:left;padding:12px;min-height:48px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit}
+#drv-dlg{box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;padding:24px;background:#fff;color:#000;text-align:center;overflow:auto}
+#drv-dlg .drv-name{font-size:2rem;font-weight:800}
+#drv-dlg .drv-addr{font-size:1.7rem;line-height:1.6}
+#drv-dlg a{color:#0645ad;margin:0 8px}
+#drv-dlg button{font:inherit;padding:12px 32px}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const d=document.getElementById('drv-dlg'),q=(s)=>d.querySelector(s),list=[...document.querySelectorAll('.drv')];
+  const show=(b)=>{const x=b.dataset;q('.drv-name').textContent=x.ja;q('.drv-addr').textContent=x.addr;q('.drv-en').textContent=x.en;
+    const t=q('.drv-tel');t.textContent=x.tel;t.href='tel:'+x.tel;t.hidden=!x.tel;
+    q('.drv-map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.addr);d.showModal();};
+  list.forEach((b)=>b.addEventListener('click',()=>show(b)));
+  document.querySelectorAll('.hotel-row').forEach((row)=>{
+    const match=list.find((b)=>row.querySelector('.hotel').textContent.includes(b.dataset.en));
+    if(!match)return;
+    const s=document.createElement('button');s.type='button';s.className='copy-btn';s.textContent='Driver';
+    s.addEventListener('click',()=>show(match));row.appendChild(s);
+  });
+});
+</script>
 </body>
 </html>
